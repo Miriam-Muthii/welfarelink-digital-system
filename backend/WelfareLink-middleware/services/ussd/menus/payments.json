@@ -1,0 +1,90 @@
+{  
+    "payment_self_start": {
+      "backend": ["checkSelfContributionInfo"],
+      "type": "backend_process",
+      "scope": "contribution"
+    },
+  
+    "payment_self_not_found": {
+      "end": true,
+      "scope": "contribution",
+      "text": "We could not find your contribution details. Please try again later or call 0706833363 for assistance."
+    },
+  
+    "payment_self_enter_amount": {
+      "text": "Your due contribution amount is KES {{collected.member.due_amount}} {{collected.member.frequency}}. Enter amount to contribute:\n",
+      "input": "selfAmount",
+      "next": "payments.payment_self_process",
+      "scope": "contribution",
+      "validator": "validateInt"
+
+    },
+
+    "error_processing_payment": {
+    "text": "We couldn't process your payment at the moment. Please try again later or call 0706833363 for assistance.\n0. Go Home",
+    "options": {
+        "0": "main.main"
+      },
+    "end": false,
+    "scope": "contribution"
+  },
+  
+    "payment_self_process": {
+      "backend": ["processSelfContribution"],
+      "type": "backend_process",
+      "scope": "contribution"
+    },
+  
+    "payment_self_exit": {
+      "type": "end",
+      "scope": "contribution",
+      "text": "You will receive an M-PESA prompt to pay KES {{collected.member.self_amount}}. Please Enter Your PIN to contribute."
+    },
+  
+    "payment_other_start": {
+      "text": "Enter the member's phone number:\n",
+      "input": "otherPhone",
+      "validator": "validatePhoneNumber",
+      "backend": ["otherContributionInfo"],
+      "scope": "contribution"
+    },
+  
+    "payment_other_not_found": {
+      "type": "end",
+      "scope": "contribution",
+      "text": "We couldn't find a member with that phone number exists.\n0. Go Home",
+      "options": {
+        "0": "main.main"
+      }
+    },
+  
+    "payment_other_enter_amount": {
+      "text": "Due contribution for {{collected.member.member_code}} is KES {{collected.member.due_amount}} {{collected.member.contribution_frequency}}. Enter amount to contribute:\n",
+      "input": "otherAmount",
+      "next": "payments.payment_other_process",
+      "validator": "validateInt",
+      "scope": "contribution"
+    },
+  
+    "payment_other_process": {
+        "backend": ["processOtherContribution"],
+        "type": "backend_process",
+        "scope": "contribution"
+    },
+
+    "payment_other_exit": {
+      "type": "end",
+      "scope": "contribution",
+      "text": "You will receive an M-PESA prompt to pay KES {{collected.member.other_amount}}. Please Enter Your PIN to contribute."
+    },
+
+    "payment_already_paid": {
+      "type": "menu",
+      "scope": "contribution",
+      "text": "Your {{contribution_frequency}} contribution for {{package_name}} is fully paid.\n\n0. Go Home",
+      "options": {
+        "0": "home"
+      }
+    }
+  }
+  

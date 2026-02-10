@@ -1,0 +1,18 @@
+{
+    "category_class": {
+      "text": "Choose Category Class:\n1. Single\n2. Couple\n3. Nuclear Family\n4. Family + 1 Parent\n5. Family + 2 Parent\n6. Single(70+)\n7. Couple(70+)\n8. Family + 1 Parent (70+)\n9. Family + 2 Parents(70+)\n0. Go Home",
+      "options": {
+        "1": "choose_payment_frequency.payment_frequency",
+        "2": "choose_payment_frequency.payment_frequency",
+        "3": "choose_payment_frequency.payment_frequency",
+        "4": "choose_payment_frequency.payment_frequency",
+        "5": "choose_payment_frequency.payment_frequency",
+        "6": "choose_payment_frequency.payment_frequency",
+        "7": "choose_payment_frequency.payment_frequency",
+        "8": "choose_payment_frequency.payment_frequency",
+        "9": "choose_payment_frequency.payment_frequency",
+        "0": "main.json"
+      }
+    }
+  }
+  

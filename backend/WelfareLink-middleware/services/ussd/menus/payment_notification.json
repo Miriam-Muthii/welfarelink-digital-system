@@ -1,0 +1,8 @@
+{
+    "payment_notification": {
+      "text": "You will receive an M-PESA STK Push for KES {{paymentAmount}} registration fee. Enter your PIN to complete registration.",
+      "end": true,
+      "backend": "requestStkPush"
+    }
+  }
+  

@@ -1,0 +1,17 @@
+{
+  "jilinde_basket_unavailable": {
+    "text": "We are working on rolling out Jilinde Basket for you and will let you know when it is available.\n00. Go Back",
+    "options": {
+      "00": "main.main"
+    },
+    "end": false
+  },
+
+  "agriculture_education_unavailable": {
+    "text": "We are working on rolling out Agriculture and Education packages for you and will let you know when it is available.\n00. Go Back",
+    "options": {
+      "00": "main.main"
+    },
+    "end": false
+  }
+}

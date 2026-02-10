@@ -1,0 +1,34 @@
+{
+  "pin_entry": {
+    "text": "Enter Your WelfareLink PIN:",
+    "input": true,
+    "validation": "pin",
+    "action": "pin_validate",
+    "success_next": "{success_target}",
+    "error_next": "pin_failed"
+  },
+
+  "pin_failed": {
+    "type": "backend_check",
+    "action": "pin_increment_retry",
+    "retry_limit": 3,
+    "retry_next": "pin_retry_screen",
+    "limit_reached_next": "pin_blocked"
+  },
+
+  "pin_retry_screen": {
+    "text": "Wrong PIN.\nYou have {remaining_attempts} attempt(s) left.\n0. Go Home",
+    "options": {
+      "0": "main.json:main_menu"
+    },
+    "next": "pin_entry"
+  },
+
+  "pin_blocked": {
+    "text": "You have exceeded the maximum PIN attempts.\nPlease try again later.\n0. Go Home",
+    "options": {
+      "0": "main.json:main_menu"
+    },
+    "end": true
+  }
+}

@@ -1,0 +1,30 @@
+                                                 Table "public.payments"
+       Column        |            Type             | Collation | Nullable |                   Default                    
+---------------------+-----------------------------+-----------+----------+----------------------------------------------
+ id                  | integer                     |           | not null | nextval('payments_payment_id_seq'::regclass)
+ payment_type        | character varying(50)       |           | not null | 'REGISTRATION'::character varying
+ registration_id     | character varying           |           | not null | 
+ member              | character varying           |           |          | 
+ phone               | character varying(15)       |           | not null | 
+ amount              | numeric                     |           | not null | 
+ mpesa_reference     | character varying(50)       |           |          | 
+ status              | character varying(20)       |           | not null | 'PENDING'::character varying
+ checkout_request_id | character varying(50)       |           |          | 
+ created_at          | timestamp without time zone |           |          | now()
+ updated_at          | timestamp without time zone |           |          | now()
+ synced_to_erp       | boolean                     |           |          | false
+ last_synced_at      | timestamp without time zone |           |          | now()
+ failure_desc        | text                        |           |          | 
+ source              | text                        |           |          | 
+ registration_id_int | integer                     |           |          | 
+Indexes:
+    "payments_pkey" PRIMARY KEY, btree (id)
+    "idx_payments_phone" btree (phone)
+    "idx_payments_registration" btree (registration_id)
+    "idx_payments_status" btree (status)
+    "idx_payments_status_checkout" btree (status, checkout_request_id)
+    "idx_payments_synced_to_erp" btree (synced_to_erp)
+    "uniq_checkout_request" UNIQUE CONSTRAINT, btree (checkout_request_id)
+Triggers:
+    trg_sync_registration_payment AFTER UPDATE OF status ON payments FOR EACH ROW EXECUTE FUNCTION sync_registration_payment_status()
+

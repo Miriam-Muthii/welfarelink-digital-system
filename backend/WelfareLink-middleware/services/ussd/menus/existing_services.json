@@ -1,0 +1,66 @@
+{
+    "existing_services_entry": {
+      "type": "backend_process",
+      "backend": ["checkMemberExistsAndPin"],
+      "scope": "existingMember"
+    },
+  
+    "exit_member_not_found": {
+      "text": "Your number is not registered with WelfareLink Services.\nPlease register to access member member services.\n0. Go Home",
+      "options": {
+        "0": "main.main"
+      },
+      "scope": "existingMember",
+      "end": true
+    },
+  
+    "pin_set_step1": {
+      "text": "Set Your WelfareLink PIN:",
+      "input": "pin1",
+      "next": "existing_services.pin_set_step2",
+      "validator": "validatePin",
+      "scope": "existingMember"
+    },
+  
+    "pin_set_step2": {
+      "text": "Confirm Your WelfareLink PIN:",
+      "input": "pin2",
+      "backend": ["checkMatchingPin"],
+      "validator": "validatePin",
+      "scope": "existingMember"
+    },
+  
+    "pin_mismatch_error": {
+      "text": "Your WelfareLink PIN entries do not match.\n1. Set PIN.\n0. Go Home.",
+      "options": {
+        "1": "existing_services.pin_set_step1",
+        "0": "main.main"
+      },
+      "scope": "existingMember"
+    },
+  
+    "existing_services_menu": {
+      "text": "Which Service Are You Interested In?\n1. Check Membership Status\n2. Pay Contribution\n3. Claims\n4. Update Details\n0. Go Home",
+      "options": {
+        "1": "existing_services.under_development",
+        "2": "payments.payment_self_start",
+        "3": "payments.under_development",
+        "4": "existing_services.under_development",
+        "0": "main.main"
+      },
+      "scope": "existingMember"
+    },
+    "pin_error_fallback": {
+        "type": "message",
+        "text": "Sorry, we couldn't set your PIN at the moment. Please try again later or call 0706833363 for assistance.",
+        "end": true
+      },
+      "under_development": {
+        "text": "Thank you for your interest. This service will be introduced soon. We'll notify you once it's available. \n0. Go Back",
+        "options": {
+          "0": "main.main"
+        },
+        "end": false
+      }    
+  }
+  

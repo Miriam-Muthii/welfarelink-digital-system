@@ -1,0 +1,22 @@
+{
+  "status_entry": {
+    "type": "backend_action",
+    "action": "start_status_check",
+    "next": "shared/pin_verfication.pin_entry",
+    "success_target": "status_fetch_details"
+  },
+
+  "status_fetch_details": {
+    "type": "backend_action",
+    "action": "fetch_membership_status",
+    "next": "status_exit_message"
+  },
+
+  "status_exit_message": {
+    "type": "end",
+    "text": "Your membership status: {status}\nFrequency: {frequency}\nClaim Limit: {claim_limit}\nYou will receive an SMS with more details.\n0. Go Home",
+    "options": {
+      "0": "main.json:main_menu"
+    }
+  }
+}

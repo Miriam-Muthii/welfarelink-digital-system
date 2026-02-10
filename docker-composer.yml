@@ -1,0 +1,52 @@
+version: "3.8"
+
+services:
+
+  # WordPress site
+  wordpress:
+    image: wordpress:latest
+    container_name: wordpress_app
+    restart: unless-stopped
+    ports:
+      - "8080:80"  # Internal access before Nginx
+    environment:
+      WORDPRESS_DB_HOST: db:5432
+      WORDPRESS_DB_USER: wp_user
+      WORDPRESS_DB_PASSWORD: wp_pass
+      WORDPRESS_DB_NAME: wp_db
+    volumes:
+      - ./wordpress:/var/www/html
+
+  # Middleware
+  middleware:
+    build: ./middleware
+    container_name: middleware_app
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    environment:
+      # Your middleware env vars here
+    volumes:
+      - ./middleware:/app
+
+  # PostgreSQL
+  db:
+    image: postgres:15
+    container_name: postgres_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: wp_user
+      POSTGRES_PASSWORD: wp_pass
+      POSTGRES_DB: wp_db
+    volumes:
+      - ./db:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  # Redis
+  redis:
+    image: redis:latest
+    container_name: redis_cache
+    restart: unless-stopped
+    ports:
+      - "6379:6379"

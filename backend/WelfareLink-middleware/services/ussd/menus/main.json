@@ -1,0 +1,20 @@
+{
+  "main": {
+    "text": "Welcome to WelfareLink Services\n1. Register\n2. Member Services\n3. Pay for Another Member\n4. Agriculture and Education\n5. Jilinde Basket\n6. Terms",
+    "options": {
+      "1": "registration.registration_type",
+      "2": "existing_services.existing_services_entry",
+      "3": "payments.payment_other_start",
+      "4": "main.main_under_development",
+      "5": "main.main_under_development",
+      "6": "main.main_under_development"
+    }
+  },
+  "main_under_development": {
+    "text": "Thank you for your interest. This service will be introduced soon. We'll notify you once it's available. \n0. Go Back",
+    "options": {
+      "0": "main.main"
+    },
+    "end": false
+  }
+}

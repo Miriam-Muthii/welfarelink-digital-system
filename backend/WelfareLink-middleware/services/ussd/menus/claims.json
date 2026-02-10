@@ -1,0 +1,94 @@
+{
+    "claims": {
+      "text": "Claims\nWhat would you like to do?\n1. Report Claim\n2. Check Claim Status\n0. Go Home",
+      "options": {
+        "1": "claims.report.type",
+        "2": "claims.status.pin",
+        "0": "main.json:main_menu"
+      }
+    },
+  
+    "claims.report.type": {
+      "text": "Which type of Claim would you like to report?\n1. Afya Yetu\n2. Last Expense\n0. Go Home",
+      "options": {
+        "1": "claims.report.afyayetu.hospital",
+        "2": "claims.report.lastexpense.deceased",
+        "0": "main.json:main_menu"
+      }
+    },
+  
+    "claims.report.afyayetu.hospital": {
+      "text": "Please enter the Hospital Name:\n0. Go Home",
+      "input": {
+        "type": "text",
+        "variable": "hospital_name",
+        "cancel_option": "0",
+        "next": "claims.report.amount"
+      }
+    },
+  
+    "claims.report.lastexpense.deceased": {
+      "text": "Please enter the name of the deceased:\n0. Go Home",
+      "input": {
+        "type": "text",
+        "variable": "deceased_name",
+        "cancel_option": "0",
+        "next": "claims.report.amount"
+      }
+    },
+  
+    "claims.report.amount": {
+      "text": "Enter the total amount you’d like to claim:\n0. Go Home",
+      "input": {
+        "type": "number",
+        "variable": "claim_amount",
+        "cancel_option": "0",
+        "next": "claims.report.pin"
+      }
+    },
+  
+    "claims.report.pin": {
+      "include": "shared/pin.json:pin_entry",
+      "success_target": "claims.report.process"
+    },
+  
+    "claims.status.pin": {
+      "include": "shared/pin.json:pin_entry",
+      "success_target": "claims.status.process"
+    },
+  
+    "claims.report.process": {
+      "type": "backend",
+      "action": "erpnext.submit_claim",
+      "payload": {
+        "claim_type": "{{claim_type}}",
+        "hospital_name": "{{hospital_name}}",
+        "deceased_name": "{{deceased_name}}",
+        "claim_amount": "{{claim_amount}}",
+        "phone": "{{session.msisdn}}"
+      },
+      "callback": "sms.claim_received",
+      "next": "claims.report.exit"
+    },
+  
+    "claims.status.process": {
+      "type": "backend",
+      "action": "erpnext.check_claim_status",
+      "payload": {
+        "phone": "{{session.msisdn}}"
+      },
+      "callback": "sms.claim_status",
+      "next": "claims.status.exit"
+    },
+  
+    "claims.report.exit": {
+      "type": "end",
+      "text": "Claim received.\nRef: {{claim_id}}\nYou will receive an SMS once it is verified."
+    },
+  
+    "claims.status.exit": {
+      "type": "end",
+      "text": "Your claim status has been sent via SMS."
+    }
+  }
+  

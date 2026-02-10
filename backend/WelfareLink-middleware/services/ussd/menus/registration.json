@@ -1,0 +1,115 @@
+{
+  "registration_type": {
+    "text": "Select Registration Type:\n1. Self Registration\n2. Register Another Member\n0. Go Home",
+    "options": {
+      "1": "registration.self_full_name",
+      "2": "registration.agent_check",
+      "0": "main.main"
+    },
+    "scope": "registration"
+
+  },
+
+  "self_full_name": {
+    "text": "Enter Your Full Name:",
+    "input": "fullName",
+    "next": "registration.self_national_id",
+    "validator": "validateFullName",
+    "scope": "registration"
+  },
+
+  "self_national_id": {
+    "text": "Enter Your National ID:",
+    "input": "nationalID",
+    "next": "registration.choose_package", 
+    "validator": "validateNationalID",
+    "scope": "registration"
+  },
+
+  "agent_check": {
+    "text": "Are you an agent?\n1. Yes\n2. No\n0. Go Home",
+    "options": {
+      "1": "registration.agent_code",
+      "2": "registration.member_full_name",
+      "0": "main.main"
+    },
+    "scope": "registration"
+  },
+
+  "agent_code": {
+    "text": "Enter Your Agent Code:",
+    "input": "agentCode",
+    "next": "registration.member_full_name",
+    "validator": "validateAgentCode",
+    "scope": "registration"
+  },
+
+  "member_full_name": {
+    "text": "Enter Member's Full Name:",
+    "input": "fullName",
+    "next": "registration.member_national_id",
+    "validator": "validateFullName",
+    "scope": "registration"
+  },
+
+  "member_national_id": {
+    "text": "Enter Member's National ID:",
+    "input": "nationalID",
+    "validator": "validateNationalID",
+    "next": "registration.member_phone",
+    "scope": "registration"
+  },
+
+  "member_phone": {
+    "text": "Enter Member's Personal Phone Number:",
+    "input": "phoneNumber",
+    "validator": "validatePhoneNumber",
+    "next": "registration.choose_package",
+    "scope": "registration"
+
+  },
+  "choose_package": {
+    "text": "Choose Your Package:\n1. Afya Yetu\n2. Last Expense\n3. Hybrid Plan\n4. Jilinde Basket\n5. Agriculture and Education\n0. Go Home",
+    "options": {
+      "1": "registration.category_class",
+      "2": "registration.category_class",
+      "3": "registration.category_class",
+      "4": "package_unavailable.jilinde_basket_unavailable",
+      "5": "package_unavailable.agriculture_education_unavailable",
+      "0": "main.main"
+    },
+    "scope": "registration"
+  },
+  "category_class": {
+    "text": "Choose Category Class:\n1. Single\n2. Couple\n3. Nuclear Family\n4. Family + 1 Parent\n5. Family + 2 Parent\n6. Single (70+)\n7. Couple (70+)\n8. Family + 1 Parent (70+)\n9. Family + 2 Parent (70+)\n00. Go Home",
+    "options": {
+      "1": "registration.payment_frequency",
+      "2": "registration.payment_frequency",
+      "3": "registration.payment_frequency",
+      "4": "registration.payment_frequency",
+      "5": "registration.payment_frequency",
+      "6": "registration.payment_frequency",
+      "7": "registration.payment_frequency",
+      "8": "registration.payment_frequency",
+      "9": "registration.payment_frequency",
+      "00": "main.main"
+    },
+    "scope": "registration"
+  },
+  "payment_frequency": {
+    "text": "Choose Payment Frequency:\n1. Monthly\n2. Quarterly\n3. Annual\n0. Go Home",
+    "options": {
+      "1": "registration.payment_notification",
+      "2": "registration.payment_notification",
+      "3": "registration.payment_notification",
+      "0": "main.main"
+    },
+    "backend": ["registerMember"],
+    "scope": "registration"
+  },
+  "payment_notification": {
+    "text": "You will receive an M-PESA STK Push for KES 200 registration fee. Enter your PIN to complete registration.",
+    "scope": "registration",  
+    "end": true
+  }
+}

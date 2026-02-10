@@ -1,0 +1,13 @@
+{
+    "initiatorName": "testapi",
+    "mpesaURL": {
+      "sandbox": "https://sandbox.safaricom.co.ke",
+      "production": "https://api.safaricom.co.ke"
+    },
+    "endpoints": {
+      "stkPush": "/mpesa/stkpush/v1/processrequest",
+      "stkQuery": "/mpesa/stkpushquery/v1/query",
+      "oauth": "/oauth/v1/generate?grant_type=client_credentials"
+    }
+  }
+  

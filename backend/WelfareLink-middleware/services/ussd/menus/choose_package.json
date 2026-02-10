@@ -1,0 +1,14 @@
+{
+    "choose_package": {
+      "text": "Choose Your Package:\n1. Afya Yetu\n2. Last Expense\n3. Hybrid Plan\n4. Jilinde Basket\n5. Agriculture and Education\n0. Go Home",
+      "options": {
+        "1": "choose_category_class.category_class",
+        "2": "choose_category_class.category_class",
+        "3": "choose_category_class.category_class",
+        "4": "package_unavailable.jilinde_basket_unavailable",
+        "5": "package_unavailable.agriculture_education_unavailable",
+        "00": "main.main"
+      }
+    }
+  }
+  

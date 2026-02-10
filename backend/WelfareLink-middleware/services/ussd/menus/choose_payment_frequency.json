@@ -1,0 +1,12 @@
+{
+    "payment_frequency": {
+      "text": "Choose Payment Frequency:\n1. Monthly\n2. Quarterly\n3. Annual\n0. Go Home",
+      "options": {
+        "1": "payment_notification.payment_notification",
+        "2": "payment_notification.payment_notification",
+        "3": "payment_notification.payment_notification",
+        "0": "main.main"
+      }
+    }
+  }
+  

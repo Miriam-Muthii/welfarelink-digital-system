@@ -1,0 +1,6 @@
+{
+  "Registration": "Hello {{ full_name }}, you have successfully registered with WelfareLink. You will receive more info shortly.",
+  "Member": "Welcome to WelfareLink{{ full_name }}! Your membership code is {{member_code}}. Your {{contribution_frequency}} contribution is Ksh {{contribution_amount}}. Call: 0706833363.",
+  "Agent Registration": "Hello {{ full_name }}, you have successfully registered as an agent with Companion.",
+  "Agent": "Welcome to WelfareLink Companion, Agent {{ full_name }}. Your agent code is {{ agent_code }}."
+}

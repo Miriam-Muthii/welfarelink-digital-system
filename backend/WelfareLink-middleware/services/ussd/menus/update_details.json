@@ -1,0 +1,131 @@
+{
+    "update_details": {
+      "text": "How can we help you today?\n1. Update Category / Class\n2. Forget / Recover WelfareLink PIN\n3. Update Dependant Details\n0. Go Home",
+      "options": {
+        "1": "update_category",
+        "2": "recover_pin_method",
+        "3": "update_dependants_intro",
+        "0": "main.json"
+      }
+    },
+  
+    "update_category": {
+      "text": "Choose the package to upgrade to:\n1. Afya Yetu\n2. Last Expense\n3. Hybrid Plan\n4. Jilinde Basket\n5. Agriculture & Education\n0. Go Home",
+      "options": {
+        "1": "update_category_class",
+        "2": "update_category_class",
+        "3": "update_category_class",
+        "4": "package_unavailable",
+        "5": "package_unavailable",
+        "0": "main.json"
+      }
+    },
+  
+    "update_category_class": {
+      "external": "category/category_class.json",
+      "after_selection": "pin_verification#update_category"
+    },
+  
+    "package_unavailable": {
+      "text": "This package is currently unavailable.\n0. Go Home",
+      "options": {
+        "0": "main.json"
+      }
+    },
+  
+    "recover_pin_method": {
+      "text": "How would you like to reset your PIN?\n1. Receive OTP\n2. Verify via ID + Date of Birth\n0. Go Home",
+      "options": {
+        "1": "reset_pin_otp",
+        "2": "reset_pin_id",
+        "0": "main.json"
+      }
+    },
+  
+    "reset_pin_otp": {
+      "text": "Enter the OTP sent to you via SMS:",
+      "input": "otp",
+      "trials": 3,
+      "success": "new_pin_entry",
+      "fail": "otp_failed"
+    },
+  
+    "otp_failed": {
+      "text": "You entered the wrong OTP too many times.\n0. Go Home",
+      "options": {
+        "0": "main.json"
+      }
+    },
+  
+    "reset_pin_id": {
+      "text": "Enter your ID Number:",
+      "input": "id_number",
+      "trials": 3,
+      "success": "new_pin_entry",
+      "fail": "id_failed"
+    },
+  
+    "id_failed": {
+      "text": "You entered the wrong ID Number too many times.\n0. Go Home",
+      "options": {
+        "0": "main.json"
+      }
+    },
+  
+    "new_pin_entry": {
+      "text": "Enter your new WelfareLink PIN:",
+      "input": "new_pin",
+      "next": "confirm_new_pin"
+    },
+  
+    "confirm_new_pin": {
+      "text": "Confirm your new WelfareLink PIN:",
+      "input": "new_pin_confirm",
+      "match_with": "new_pin",
+      "trials": 3,
+      "success": "pin_reset_success",
+      "fail": "pin_mismatch_failed"
+    },
+  
+    "pin_mismatch_failed": {
+      "text": "PINs did not match too many times.\n0. Go Home",
+      "options": {
+        "0": "main.json"
+      }
+    },
+  
+    "pin_reset_success": {
+      "text": "Your PIN has been successfully reset.\nYou will receive an SMS confirmation.\n0. Go Home",
+      "options": {
+        "0": "main.json"
+      }
+    },
+  
+    "update_dependants_intro": {
+      "text": "You will receive an SMS with a link to update your dependant details.\nPress 1 to continue.\n0. Go Home",
+      "options": {
+        "1": "update_dependants_pin",
+        "0": "main.json"
+      }
+    },
+  
+    "update_dependants_pin": {
+      "external": "shared/pin_verification.json",
+      "scope": "update_dependants"
+    },
+  
+    "update_dependants_success": {
+      "text": "You’ve updated your dependant details.\nYou will receive an SMS confirming this change.\n0. Go Home",
+      "options": {
+        "0": "main.json"
+      }
+    },
+  
+    "update_category_success": {
+      "text": "Your category/class update request is being processed.\nYou will receive an SMS confirmation.\n0. Go Home",
+      "options": {
+        "0": "main.json"
+      }
+    }
+  }
+  
